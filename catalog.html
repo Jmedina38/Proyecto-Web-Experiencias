@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Catálogo de Historias - Experiencias Universitarias</title>
+    <meta name="description" content="Catálogo de experiencias de estudiantes universitarios generado dinámicamente.">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="index.html" class="logo">UniExperiencias</a>
+            <ul>
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="about.html">Sobre el Proyecto</a></li>
+                <li><a href="catalog.html" class="active">Catálogo</a></li>
+                <li><a href="contact.html">Comparte tu Historia</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section>
+            <h1 style="color: var(--accent-color); margin-bottom: 1rem; text-align: center;">Catálogo de Estudiantes</h1>
+            <p style="text-align: center; margin-bottom: 2rem;">Este catálogo se actualiza automáticamente desde un archivo XML, utilizando XSLT para transformar los datos en una presentación visual.</p>
+        </section>
+
+        <!--XSLT-->
+        <section id="catalogo-container">
+            <div style="text-align: center; color: var(--text-secondary);">
+                <p>Cargando historias...</p>
+                <p style="font-size: 0.8rem; margin-top: 1rem;"><em>Nota: Si estás viendo esto localmente (file://), las políticas de CORS de tu navegador podrían bloquear la carga del XML. Utiliza un servidor local o súbelo a GitHub Pages para verlo correctamente.</em></p>
+            </div>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 UCATEBA - Proyecto Final de Diseño de Páginas Web I</p>
+    </footer>
+
+    <script>
+        async function loadCatalog() {
+            try {
+                // Fetch the XML and XSLT files
+                const xmlResponse = await fetch('datos.xml');
+                const xsltResponse = await fetch('catalogo.xslt');
+
+                if (!xmlResponse.ok || !xsltResponse.ok) {
+                    throw new Error('Network response was not ok');
+                }
+
+                const xmlText = await xmlResponse.text();
+                const xsltText = await xsltResponse.text();
+
+                // Parse XML and XSLT
+                const parser = new DOMParser();
+                const xmlDoc = parser.parseFromString(xmlText, "text/xml");
+                const xsltDoc = parser.parseFromString(xsltText, "text/xml");
+
+                // Check for parsing errors
+                if (xmlDoc.getElementsByTagName("parsererror").length > 0 || xsltDoc.getElementsByTagName("parsererror").length > 0) {
+                    throw new Error("Error parsing XML or XSLT");
+                }
+
+                // Process transformation
+                const xsltProcessor = new XSLTProcessor();
+                xsltProcessor.importStylesheet(xsltDoc);
+                const resultDocument = xsltProcessor.transformToFragment(xmlDoc, document);
+
+                // Clear container and append result
+                const container = document.getElementById('catalogo-container');
+                container.innerHTML = '';
+                container.appendChild(resultDocument);
+
+            } catch (error) {
+                console.error('Error loading XML/XSLT:', error);
+                document.getElementById('catalogo-container').innerHTML = 
+                    `<div style="text-align: center; color: #ff5555; background: rgba(255,85,85,0.1); padding: 2rem; border-radius: 8px;">
+                        <p><strong>Error al cargar el catálogo dinámico.</strong></p>
+                        <p style="font-size: 0.9rem; margin-top: 1rem;">Esto usualmente ocurre por políticas CORS si abres el archivo directamente en el navegador (file://).</p>
+                        <p style="font-size: 0.9rem;">Prueba publicarlo en GitHub Pages o abrirlo usando una extensión de Live Server en tu editor de código.</p>
+                    </div>`;
+            }
+        }
+
+        // Call the function on load
+        document.addEventListener('DOMContentLoaded', loadCatalog);
+    </script>
+</body>
+</html>

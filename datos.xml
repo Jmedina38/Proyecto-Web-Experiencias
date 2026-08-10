@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE estudiantes SYSTEM "datos.dtd">
+<?xml-stylesheet type="text/xsl" href="catalogo.xslt"?>
+<estudiantes>
+    <estudiante>
+        <nombre>Luz Mayra Feliz Forres</nombre>
+        <carrera>Ingeniera en Sistemas</carrera>
+        <historia>Lo que me motivo a estudiar mi carrera es que me gustaba mucho el turismo en cuanto a conocer lugares y la libertad de poder trasladarme a diferentes pueblos o países  sin tener que esperar un año debido a la responsabilidad de los trabajos de 7-7 PM . En el 2020 empecé a ver una lista de carreras que permiten a las personas trabajar de manera remota y por eso la escogí. Con el paso de los cuatrimestres me fue gustando más y más, al inicio me iba más o menos en matemáticas e introducción a la programación pero cada esfuerzo valió la pena, Ya estoy de termino, estoy muy conforme con lo que he estudiado, he aprendido a crear softwares complejos y seguros, y mucho más. Sin duda alguna recomiendo esta carrera. Y a no rendirse.</historia>
+        <foto_url>images/LUZ.png</foto_url>
+    </estudiante>
+    <estudiante>
+        <nombre>Israel Adames</nombre>
+        <carrera>Ingeniero en Sistemas</carrera>
+        <historia>Siempre me ha llamado la atención cómo funciona la tecnología que usamos todos los días, desde un celular hasta un sistema más complejo en una empresa. Eso me hizo pensar que estudiar Ingeniería en Sistemas era una buena forma de entenderlo desde dentro. Al principio me costaba bastante con las materias de lógica y programación, pero con paciencia y práctica pude ir mejorando. Hoy me siento motivado porque sé que esta carrera me da herramientas para resolver problemas reales y crear soluciones útiles para otras personas.</historia>
+        <foto_url>images/ISRAEL.png</foto_url>
+    </estudiante>
+    <estudiante>
+        <nombre>Eric Forch Cuevas</nombre>
+        <carrera>Lic. En Administración de empresas.</carrera>
+        <historia>Mi madre siempre me decía que el que no vive para servir, no sirve para vivir, y cuando ya terminaba mis clases en bachiller leí en un libro el concepto de administración como el de servir ya que se basa en brindar el mejor servicio a los clientes de tal modo que estos quieran volver a comprar.
+Durante la carrera no tuve mucho contratiempos ya que en un inicio hice el calculo de cuantas materias podía tomar aprendiendo y pasándolas, nunca me encontré con profesores realmente malos, más bien algunos eran algo exigentes pero nada exagerado. Lo que si, tuve un par de profesores que ni les importaba dar la clase y solo entregaban el material y calificaban con exámenes.
+El dolor de cabeza más importante que tuve era un profesor de metodología que obligó a comprar sus libros que estaban llenos de faltas ortográficas, redundancia y contradicciones. No sirvió para nada.</historia>
+        <foto_url></foto_url>
+    </estudiante>
+    <estudiante>
+        <nombre>Ceily Montero Olivero</nombre>
+        <carrera>Administración de Empresas</carrera>
+        <historia>La elegí porque buscaba algo que tuviese ramas diferentes en la que me pudiese desarrollar o tener trabajo.</historia>
+        <foto_url></foto_url>
+    </estudiante>
+    <estudiante>
+        <nombre>Celia Santana </nombre>
+        <carrera> Enfermería </carrera>
+        <historia>Siempre soñé con estudiar Bioanálisis, pero por influencia de mi familia comencé estudiando Educación en la UASD. Con el tiempo me di cuenta de que no era lo que me gustaba, así que decidí retirarme y hacer una pausa hasta estar completamente segura de lo que quería estudiar. Más adelante, hice el curso de Auxiliar de Enfermería y ahí descubrí mi verdadera vocación. Eso me motivó a dar el gran paso y comenzar la licenciatura en UCATEBA. Hasta ahora ha sido una experiencia hermosa; estoy muy motivada por llegar a la meta y convertirme en licenciada.</historia>
+        <foto_url></foto_url>
+    </estudiante>
+    <estudiante>
+        <nombre>Sanel Urbaez</nombre>
+        <carrera>Arquitectura</carrera>
+        <historia>Me gustan las computadoras y me dijeron que de esto se pagaba mucho. Creo que me mintieron.</historia>
+        <foto_url></foto_url>
+    </estudiante>
+</estudiantes>

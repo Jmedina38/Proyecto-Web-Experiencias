@@ -1,0 +1,309 @@
+/*VARIABLES CSS*/
+:root {
+  /* Fondos principales (Colores crema y blanco solicitados) */
+  --bg-color: #fcfbf8; /* Crema muy claro para el fondo general de toda la pagina */
+  --bg-surface: #ffffff; /* Blanco puro para las tarjetas y barra de navegacion */
+  --bg-surface-hover: #f4f0e6; /* Crema un poco mas oscuro para cuando pasas el raton por encima */
+  
+  /* Textos */
+  --text-primary: #2c2c2c; /* Gris oscuro casi negro para que se lea bien en fondo claro */
+  --text-secondary: #666666; /* Gris medio para detalles y subtitulos */
+  
+  /* Colores de acento (Botones y titulos importantes) */
+  --accent-color: #c4a47c; /* Tono cafe/dorado suave que combina con el crema */
+  --accent-hover: #a88a64; /* El mismo color pero mas oscuro para botones al hacer hover */
+  
+  /* Bordes y sombras */
+  --border-color: #e8e4db; /* Borde color crema para separar elementos */
+  --shadow-base: 0 4px 6px rgba(0, 0, 0, 0.05); /* Sombra muy suave para las tarjetas */
+  --shadow-float: 0 12px 24px rgba(0, 0, 0, 0.1); /* Sombra mas fuerte para el efecto flotante */
+  
+  /* Tipografia y animaciones */
+  --font-main: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; /* Tipo de letra principal */
+  --transition-speed: 0.3s; /* Velocidad de todas las animaciones del sitio */
+}
+
+/*ESTILOS GENERALES: Aplican a toda la pagina*/
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box; /* Asegura que el padding no cambie el tamaño final de los elementos */
+}
+
+body {
+  background-color: var(--bg-color); /* Aplica el fondo crema */
+  color: var(--text-primary); /* Aplica el color de texto oscuro */
+  font-family: var(--font-main);
+  line-height: 1.6;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh; /* Asegura que el pie de pagina se quede abajo aunque haya poco contenido */
+}
+
+/* BARRA DE NAVEGACION (HEADER)*/
+ 
+header {
+  background-color: var(--bg-surface); /* Fondo blanco */
+  border-bottom: 1px solid var(--border-color); /* Linea separadora inferior */
+  padding: 1rem 2rem;
+  position: sticky; /* Hace que el menu persiga al usuario al hacer scroll */
+  top: 0;
+  z-index: 100; /* Asegura que el menu siempre este por encima del resto del contenido */
+}
+
+nav {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  max-width: 1200px;
+  margin: 0 auto; /* Centra el menu en pantallas muy grandes */
+}
+
+nav .logo {
+  font-size: 1.5rem;
+  font-weight: bold;
+  color: var(--accent-color);
+  text-decoration: none;
+}
+
+nav ul {
+  list-style: none; /* Quita los puntos de la lista */
+  display: flex;
+  gap: 1.5rem; /* Espacio entre los enlaces del menu */
+}
+
+nav ul li a {
+  color: var(--text-primary);
+  text-decoration: none;
+  font-weight: 500;
+  transition: color var(--transition-speed);
+}
+
+nav ul li a:hover,
+nav ul li a.active {
+  color: var(--accent-color); /* Cambia el color del texto al pasar el raton o si estas en esa pagina */
+}
+
+/*CONTENIDO PRINCIPAL Y HERO SECTION (Pagina de Inicio)*/
+main {
+  flex: 1; /* Ocupa todo el espacio restante disponible */
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto; /* Centra el contenido en pantallas muy grandes */
+  padding: 2rem;
+}
+
+.hero {
+  text-align: center;
+  padding: 4rem 1rem;
+  /* Fondo con degradado crema semitransparente montado sobre la imagen hero.jpg */
+  background: linear-gradient(135deg, rgba(252,251,248,0.9), rgba(255,255,255,0.85)), url('images/hero.jpg') center/cover;
+  border-radius: 12px;
+  margin-bottom: 2rem;
+  box-shadow: var(--shadow-base);
+  border: 1px solid var(--border-color);
+}
+
+.hero h1 {
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+  color: var(--text-primary);
+}
+
+.hero p {
+  font-size: 1.2rem;
+  color: var(--text-secondary);
+  max-width: 600px;
+  margin: 0 auto 2rem;
+}
+
+/* Botones globales */
+.btn {
+  display: inline-block;
+  background-color: var(--accent-color);
+  color: #ffffff; /* Texto blanco en el boton para que resalte con el acento crema/dorado */
+  padding: 0.8rem 1.5rem;
+  border-radius: 8px;
+  text-decoration: none;
+  font-weight: bold;
+  transition: background-color var(--transition-speed), transform var(--transition-speed);
+}
+
+.btn:hover {
+  background-color: var(--accent-hover);
+  transform: translateY(-2px); /* Eleva el boton un poco al pasar el cursor */
+}
+
+/*PIE DE PAGINA (FOOTER)*/
+footer {
+  background-color: var(--bg-surface);
+  text-align: center;
+  padding: 1.5rem;
+  border-top: 1px solid var(--border-color);
+  margin-top: auto; /* Empuja el pie de pagina hasta el fondo de la pantalla */
+}
+
+/*FORMULARIO DE CONTACTO (En archivo contact.html)*/
+.contact-container {
+  max-width: 600px;
+  margin: 0 auto;
+  background-color: var(--bg-surface);
+  padding: 2rem;
+  border-radius: 12px;
+  box-shadow: var(--shadow-base);
+  border: 1px solid var(--border-color);
+}
+
+.form-group {
+  margin-bottom: 1.5rem;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 0.8rem;
+  border: 1px solid var(--border-color);
+  border-radius: 6px;
+  background-color: var(--bg-color); /* Fondo crema claro para los campos */
+  color: var(--text-primary);
+  font-family: inherit;
+}
+
+/* Resalta el borde del campo cuando el usuario escribe en el */
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: var(--accent-color);
+}
+
+/*TABLA DE DATOS ACCESIBLE (En archivo about.html)*/
+.table-container {
+  overflow-x: auto; /* Permite scroll lateral en telefonos pequeños si la tabla es grande */
+  margin-top: 2rem;
+  background-color: var(--bg-surface);
+  border-radius: 12px;
+  padding: 1rem;
+  box-shadow: var(--shadow-base);
+  border: 1px solid var(--border-color);
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse; /* Une los bordes de las celdas */
+}
+
+th, td {
+  padding: 1rem;
+  text-align: left;
+  border-bottom: 1px solid var(--border-color); /* Linea divisoria entre filas */
+}
+
+th {
+  background-color: var(--bg-color); /* Fondo crema para los titulos de la tabla */
+  color: var(--accent-color);
+  font-weight: 600;
+}
+
+tr:hover {
+  background-color: var(--bg-surface-hover); /* Pinta la fila ligeramente al pasar el cursor */
+}
+
+/*CATALOGO DINAMICO CON XSLT (En archivo catalog.html)*/
+/* Grid Layout para distribuir las tarjetas de las historias */
+.catalog-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); /* Crea tantas columnas como quepan de min 300px */
+  gap: 2rem;
+}
+
+/* Diseño individual de la tarjeta del estudiante */
+.student-card {
+  background-color: var(--bg-surface); /* Blanco puro */
+  border-radius: 12px;
+  overflow: hidden; /* Asegura que la imagen de arriba no rompa los bordes redondeados */
+  box-shadow: var(--shadow-base);
+  transition: transform var(--transition-speed), box-shadow var(--transition-speed);
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--border-color);
+}
+
+/* EFECTO DE FLOTACION: Se activa al pasar el cursor (hover) */
+.student-card:hover {
+  transform: translateY(-10px); /* Sube la tarjeta 10 pixeles */
+  box-shadow: var(--shadow-float); /* Le da una sombra mas grande para crear el efecto de que se despegó del fondo */
+}
+
+.card-image img {
+  width: 100%;
+  height: 300px; /* Aumentado 300px para que las fotos verticales (selfies) se vean mejor */
+  object-fit: cover; /* Corta la imagen para que llene el espacio sin deformarse */
+  object-position: center; /* Vuelve a centrar la imagen */
+  display: block;
+}
+
+.card-content {
+  padding: 1.5rem;
+  flex-grow: 1; /* Hace que el contenido empuje si hay distintas alturas de texto */
+  display: flex;
+  flex-direction: column;
+}
+
+.student-name {
+  color: var(--accent-color);
+  font-size: 1.4rem;
+  margin-bottom: 0.2rem;
+}
+
+.student-career {
+  color: var(--text-secondary);
+  font-size: 0.9rem;
+  margin-bottom: 1rem;
+  font-weight: 600;
+  text-transform: uppercase; /* Convierte el texto de la carrera a mayusculas */
+  letter-spacing: 1px;
+}
+
+.student-story {
+  font-size: 1rem;
+  color: var(--text-primary);
+  line-height: 1.5;
+}
+
+/*DISEÑO RESPONSIVE (Adaptacion a dispositivos moviles)*/
+/* Reglas que aplican solo en pantallas tipo Tablet o menores (hasta 768px) */
+@media (max-width: 768px) {
+  nav {
+    flex-direction: column;
+    gap: 1rem;
+  }
+  
+  nav ul {
+    width: 100%;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  
+  .catalog-grid {
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  }
+}
+
+/* Reglas que aplican solo en telefonos muy pequeños (hasta 480px) */
+@media (max-width: 480px) {
+  .hero h1 {
+    font-size: 2rem;
+  }
+  
+  .catalog-grid {
+    grid-template-columns: 1fr; /* Muestra una sola tarjeta por fila en movil */
+  }
+}

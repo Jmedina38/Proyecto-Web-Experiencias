@@ -1,0 +1,6 @@
+<!ELEMENT estudiantes (estudiante+)>
+<!ELEMENT estudiante (nombre, carrera, historia, foto_url)>
+<!ELEMENT nombre (#PCDATA)>
+<!ELEMENT carrera (#PCDATA)>
+<!ELEMENT historia (#PCDATA)>
+<!ELEMENT foto_url (#PCDATA)>

@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contacto - Experiencias Universitarias</title>
+    <meta name="description" content="Comparte tu historia universitaria con nosotros.">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <nav>
+            <a href="index.html" class="logo">UniExperiencias</a>
+            <ul>
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="about.html">Sobre el Proyecto</a></li>
+                <li><a href="catalog.html">Catálogo</a></li>
+                <li><a href="contact.html" class="active">Comparte tu Historia</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <div class="contact-container">
+            <h1 style="color: var(--accent-color); margin-bottom: 1rem;">Comparte tu historia</h1>
+            <p style="margin-bottom: 2rem;">Si quieres compartir una experiencia real sobre tu carrera o tu paso por la universidad, puedes dejar tu historia aquí.</p>
+            
+            <form id="historiaForm" novalidate>
+                <div class="form-group">
+                    <label for="nombre">Nombre Completo</label>
+                    <input type="text" id="nombre" name="nombre" required minlength="3" placeholder="Ej: Juan Pérez">
+                    <span class="error-message" id="nombreError" style="color: #ff5555; font-size: 0.85rem; display: none;">Por favor, ingresa tu nombre (mínimo 3 caracteres).</span>
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Correo Electrónico</label>
+                    <input type="email" id="email" name="email" required placeholder="ejemplo@correo.com">
+                    <span class="error-message" id="emailError" style="color: #ff5555; font-size: 0.85rem; display: none;">Por favor, ingresa un correo electrónico válido.</span>
+                </div>
+                
+                <div class="form-group">
+                    <label for="carrera">Carrera Universitaria</label>
+                    <input type="text" id="carrera" name="carrera" required minlength="4" placeholder="Ej: Ingeniería Industrial">
+                    <span class="error-message" id="carreraError" style="color: #ff5555; font-size: 0.85rem; display: none;">Por favor, indica tu carrera.</span>
+                </div>
+
+                <div class="form-group">
+                    <label for="foto">Sube una foto tuya o de tu universidad (Opcional)</label>
+                    <input type="file" id="foto" name="foto" accept="image/*">
+                </div>
+
+                <div class="form-group">
+                    <label for="historia">Tu Experiencia</label>
+                    <textarea id="historia" name="historia" rows="5" required minlength="20" placeholder="Cuéntanos por qué elegiste esta carrera y cómo ha sido tu experiencia..."></textarea>
+                    <span class="error-message" id="historiaError" style="color: #ff5555; font-size: 0.85rem; display: none;">Por favor, cuéntanos tu historia (mínimo 20 caracteres).</span>
+                </div>
+
+                <button type="submit" class="btn" style="width: 100%;">Enviar Historia</button>
+            </form>
+            
+            <div id="successMessage" style="display: none; margin-top: 1.5rem; padding: 1rem; background-color: rgba(92, 184, 92, 0.2); border-left: 4px solid #5cb85c; border-radius: 4px;">
+                <p style="color: #5cb85c; font-weight: bold;">¡Gracias por compartir tu historia!</p>
+                <p style="font-size: 0.9rem;">Revisaremos tu envío pronto.</p>
+            </div>
+        </div>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 UCATEBA - Proyecto Final de Diseño de Páginas Web I</p>
+    </footer>
+
+    <script>
+        document.getElementById('historiaForm').addEventListener('submit', function(e) {
+            e.preventDefault(); // Evitamos que la pagina recargue
+            
+            let isValid = true;
+            
+            // Validacion de Nombre
+            const nombre = document.getElementById('nombre');
+            if (!nombre.checkValidity()) {
+                document.getElementById('nombreError').style.display = 'block';
+                isValid = false;
+            } else {
+                document.getElementById('nombreError').style.display = 'none';
+            }
+
+            // Validacion de Email
+            const email = document.getElementById('email');
+            if (!email.checkValidity()) {
+                document.getElementById('emailError').style.display = 'block';
+                isValid = false;
+            } else {
+                document.getElementById('emailError').style.display = 'none';
+            }
+
+            // Validacion de Carrera
+            const carrera = document.getElementById('carrera');
+            if (!carrera.checkValidity()) {
+                document.getElementById('carreraError').style.display = 'block';
+                isValid = false;
+            } else {
+                document.getElementById('carreraError').style.display = 'none';
+            }
+
+            // Validacion de Foto (Opcional, asi que siempre es valido)
+            // No hacemos checkValidity() de foto, pero si la suben, el FormData la enviara automaticamente.
+
+            // Validacion de Historia
+            const historia = document.getElementById('historia');
+            if (!historia.checkValidity()) {
+                document.getElementById('historiaError').style.display = 'block';
+                isValid = false;
+            } else {
+                document.getElementById('historiaError').style.display = 'none';
+            }
+
+            // Si todos los campos son validos procedemos a enviar a Formspree
+            if (isValid) {
+                // Obtenemos todos los datos del formulario de HTML
+                const formData = new FormData(this);
+                
+                // Hacemos una peticion AJAX a la API de Formspree (el enlace provisto)
+                fetch("https://formspree.io/f/moeaeezl", {
+                    method: "POST",
+                    body: formData,
+                    headers: {
+                        'Accept': 'application/json'
+                    }
+                })
+                .then(response => {
+                    if (response.ok) {
+                        // Si todo sale bien, limpiamos el formulario visualmente
+                        this.reset();
+                        // Mostramos el recuadro verde de exito
+                        document.getElementById('successMessage').style.display = 'block';
+                        // Lo ocultamos automaticamente despues de 5 segundos
+                        setTimeout(() => {
+                            document.getElementById('successMessage').style.display = 'none';
+                        }, 5000);
+                    } else {
+                        alert("Hubo un problema enviando el formulario, por favor intenta mas tarde.");
+                    }
+                })
+                .catch(error => {
+                    console.error("Error al enviar", error);
+                    alert("Error de red. Revisa tu conexion a internet.");
+                });
+            }
+        });
+    </script>
+</body>
+</html>

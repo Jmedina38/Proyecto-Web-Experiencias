@@ -1,4 +1,4 @@
-/*VARIABLES CSS*/
+/* VARIABLES CSS */
 :root {
   /* Fondos principales (Colores crema y blanco solicitados) */
   --bg-color: #fcfbf8; /* Crema muy claro para el fondo general de toda la pagina */
@@ -11,7 +11,7 @@
   
   /* Colores de acento (Botones y titulos importantes) */
   --accent-color: #c4a47c; /* Tono cafe/dorado suave que combina con el crema */
-  --accent-hover: #a88a64; /* El mismo color pero mas oscuro para botones al hacer hover */
+  --accent-hover: #a88a64; /* El mismo color pero más oscuro para botones al pasar el cursor */
   
   /* Bordes y sombras */
   --border-color: #e8e4db; /* Borde color crema para separar elementos */
@@ -40,7 +40,7 @@ body {
   min-height: 100vh; /* Asegura que el pie de pagina se quede abajo aunque haya poco contenido */
 }
 
-/* BARRA DE NAVEGACION (HEADER)*/
+/* BARRA DE NAVEGACIÓN */
  
 header {
   background-color: var(--bg-surface); /* Fondo blanco */
@@ -84,7 +84,7 @@ nav ul li a.active {
   color: var(--accent-color); /* Cambia el color del texto al pasar el raton o si estas en esa pagina */
 }
 
-/*CONTENIDO PRINCIPAL Y HERO SECTION (Pagina de Inicio)*/
+/* CONTENIDO PRINCIPAL Y SECCIÓN HERO (Página de inicio) */
 main {
   flex: 1; /* Ocupa todo el espacio restante disponible */
   width: 100%;
@@ -134,7 +134,7 @@ main {
   transform: translateY(-2px); /* Eleva el boton un poco al pasar el cursor */
 }
 
-/*PIE DE PAGINA (FOOTER)*/
+/* PIE DE PÁGINA */
 footer {
   background-color: var(--bg-surface);
   text-align: center;
@@ -143,7 +143,7 @@ footer {
   margin-top: auto; /* Empuja el pie de pagina hasta el fondo de la pantalla */
 }
 
-/*FORMULARIO DE CONTACTO (En archivo contact.html)*/
+/* FORMULARIO DE CONTACTO (En el archivo contact.html) */
 .contact-container {
   max-width: 600px;
   margin: 0 auto;
@@ -184,7 +184,7 @@ footer {
   border-color: var(--accent-color);
 }
 
-/*TABLA DE DATOS ACCESIBLE (En archivo about.html)*/
+/* TABLA DE DATOS ACCESIBLE (En el archivo about.html) */
 .table-container {
   overflow-x: auto; /* Permite scroll lateral en telefonos pequeños si la tabla es grande */
   margin-top: 2rem;
@@ -216,8 +216,8 @@ tr:hover {
   background-color: var(--bg-surface-hover); /* Pinta la fila ligeramente al pasar el cursor */
 }
 
-/*CATALOGO DINAMICO CON XSLT (En archivo catalog.html)*/
-/* Grid Layout para distribuir las tarjetas de las historias */
+/* CATÁLOGO DINÁMICO CON XSLT (En el archivo catalog.html) */
+/* Diseño en cuadrícula para distribuir las tarjetas de las historias */
 .catalog-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); /* Crea tantas columnas como quepan de min 300px */
@@ -236,7 +236,7 @@ tr:hover {
   border: 1px solid var(--border-color);
 }
 
-/* EFECTO DE FLOTACION: Se activa al pasar el cursor (hover) */
+/* EFECTO DE FLOTACIÓN: se activa al pasar el cursor */
 .student-card:hover {
   transform: translateY(-10px); /* Sube la tarjeta 10 pixeles */
   box-shadow: var(--shadow-float); /* Le da una sombra mas grande para crear el efecto de que se despegó del fondo */
@@ -278,8 +278,8 @@ tr:hover {
   line-height: 1.5;
 }
 
-/*DISEÑO RESPONSIVE (Adaptacion a dispositivos moviles)*/
-/* Reglas que aplican solo en pantallas tipo Tablet o menores (hasta 768px) */
+/* DISEÑO RESPONSIVO (Adaptación a dispositivos móviles) */
+/* Reglas que aplican solo en pantallas tipo tablet o menores (hasta 768px) */
 @media (max-width: 768px) {
   nav {
     flex-direction: column;
@@ -297,7 +297,7 @@ tr:hover {
   }
 }
 
-/* Reglas que aplican solo en telefonos muy pequeños (hasta 480px) */
+/* Reglas que aplican solo en teléfonos muy pequeños (hasta 480px) */
 @media (max-width: 480px) {
   .hero h1 {
     font-size: 2rem;

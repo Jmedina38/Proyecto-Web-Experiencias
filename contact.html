@@ -71,11 +71,11 @@
 
     <script>
         document.getElementById('historiaForm').addEventListener('submit', function(e) {
-            e.preventDefault(); // Evitamos que la pagina recargue
+            e.preventDefault(); // Evitamos que la página recargue
             
             let isValid = true;
             
-            // Validacion de Nombre
+            // Validación del nombre
             const nombre = document.getElementById('nombre');
             if (!nombre.checkValidity()) {
                 document.getElementById('nombreError').style.display = 'block';
@@ -84,7 +84,7 @@
                 document.getElementById('nombreError').style.display = 'none';
             }
 
-            // Validacion de Email
+            // Validación del correo electrónico
             const email = document.getElementById('email');
             if (!email.checkValidity()) {
                 document.getElementById('emailError').style.display = 'block';
@@ -93,7 +93,7 @@
                 document.getElementById('emailError').style.display = 'none';
             }
 
-            // Validacion de Carrera
+            // Validación de la carrera
             const carrera = document.getElementById('carrera');
             if (!carrera.checkValidity()) {
                 document.getElementById('carreraError').style.display = 'block';
@@ -102,10 +102,10 @@
                 document.getElementById('carreraError').style.display = 'none';
             }
 
-            // Validacion de Foto (Opcional)
+            // Validación de la foto (opcional)
             
 
-            // Validacion de Historia
+            // Validación de la historia
             const historia = document.getElementById('historia');
             if (!historia.checkValidity()) {
                 document.getElementById('historiaError').style.display = 'block';
@@ -114,12 +114,12 @@
                 document.getElementById('historiaError').style.display = 'none';
             }
 
-            // Si todos los campos son validos procedemos a enviar a Formspree
+            // Si todos los campos son válidos, procedemos a enviar a Formspree
             if (isValid) {
                 // Obtenemos todos los datos del formulario de HTML
                 const formData = new FormData(this);
                 
-                // Hacemos una peticion AJAX a la API de Formspree (el enlace provisto)
+                // Hacemos una petición asíncrona a la API de Formspree (el enlace provisto)
                 fetch("https://formspree.io/f/moeaeezl", {
                     method: "POST",
                     body: formData,

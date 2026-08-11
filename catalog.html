@@ -42,39 +42,39 @@
     <script>
         async function loadCatalog() {
             try {
-                // Fetch the XML and XSLT files
+                // Cargamos los archivos XML y XSLT
                 const xmlResponse = await fetch('datos.xml');
                 const xsltResponse = await fetch('catalogo.xslt');
 
                 if (!xmlResponse.ok || !xsltResponse.ok) {
-                    throw new Error('Network response was not ok');
+                    throw new Error('La respuesta de la red no fue correcta');
                 }
 
                 const xmlText = await xmlResponse.text();
                 const xsltText = await xsltResponse.text();
 
-                // Parse XML and XSLT
+                // Analizamos el XML y el XSLT
                 const parser = new DOMParser();
                 const xmlDoc = parser.parseFromString(xmlText, "text/xml");
                 const xsltDoc = parser.parseFromString(xsltText, "text/xml");
 
-                // Check for parsing errors
+                // Revisamos si hubo errores de análisis
                 if (xmlDoc.getElementsByTagName("parsererror").length > 0 || xsltDoc.getElementsByTagName("parsererror").length > 0) {
-                    throw new Error("Error parsing XML or XSLT");
+                    throw new Error("Error al analizar el XML o el XSLT");
                 }
 
-                // Process transformation
+                // Procesamos la transformación
                 const xsltProcessor = new XSLTProcessor();
                 xsltProcessor.importStylesheet(xsltDoc);
                 const resultDocument = xsltProcessor.transformToFragment(xmlDoc, document);
 
-                // Clear container and append result
+                // Vaciamos el contenedor y agregamos el resultado
                 const container = document.getElementById('catalogo-container');
                 container.innerHTML = '';
                 container.appendChild(resultDocument);
 
             } catch (error) {
-                console.error('Error loading XML/XSLT:', error);
+                console.error('Error al cargar XML/XSLT:', error);
                 document.getElementById('catalogo-container').innerHTML = 
                     `<div style="text-align: center; color: #ff5555; background: rgba(255,85,85,0.1); padding: 2rem; border-radius: 8px;">
                         <p><strong>Error al cargar el catálogo dinámico.</strong></p>
@@ -84,7 +84,7 @@
             }
         }
 
-        // Call the function on load
+        // Ejecutamos la función al cargar la página
         document.addEventListener('DOMContentLoaded', loadCatalog);
     </script>
 </body>

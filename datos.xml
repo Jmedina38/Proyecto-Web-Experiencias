@@ -46,4 +46,28 @@ El dolor de cabeza más importante que tuve era un profesor de metodología que 
         <historia>Me inspira estudiar Contabilidad porque quiero tener una profesión, salir adelante y lograr mis metas. También me gustaría en el futuro tener mi propio negocio y ayudar a mi familia.Destacando que siempre me e involucrado en todos los negocios que han tenido mi familia.</historia>
         <foto_url>images/NHASLEY.png</foto_url>
     </estudiante>
+     <estudiante>
+        <nombre> Maely Eneliza De la Cruz</nombre>
+        <carrera>Medicina</carrera>
+        <historia>Todo el mundo me hace la misma pregunta: ¿por qué Medicina?, ¿qué tiene de especial? Cuando estaba en primaria no sabía cómo responderla, pero con el tiempo yo misma comencé a hacerme esa pregunta.
+
+Desde pequeña he sentido un gran amor por las ciencias; de hecho, Ciencias Naturales siempre fue mi asignatura favorita. Sin embargo, más allá de mi interés por la ciencia, siempre he sido una persona solidaria, a la que le gusta ayudar a los demás y que siente pasión por lo que hace.
+
+Cuando entré a la secundaria en LICATEBA, elegí el técnico que más se relacionaba conmigo. Aunque, en realidad, no fui yo quien lo eligió directamente: realizamos un examen psicológico y, de acuerdo con nuestras respuestas, nos asignaron un área técnica. Y, como era de esperarse, terminé en Enfermería.
+
+Durante mi formación aprendí muchísimo y, gracias a las pasantías que realicé en el hospital, descubrí que realmente me apasionaba el área de la salud. Fue entonces cuando, al entrar a la universidad, decidí estudiar Medicina.
+
+Desde el primer momento estuve muy motivada. Aunque considero que Medicina es una carrera que requiere un 80% de disciplina, creo que la motivación también fue fundamental para mantenerme firme.
+
+Recuerdo especialmente una situación que, en su momento, me desmotivó muchísimo. Había cursado una asignatura que me gustaba bastante y, al finalizar el semestre, la profesora simplemente me colocó como ausente, a pesar de que le había enviado mis calificaciones y cumplido con todo lo requerido. Sentí que todo mi esfuerzo no había valido la pena.
+
+Justo en ese momento de frustración vi una convocatoria de una beca internacional publicada por el MESCyT. Sin pensarlo demasiado, decidí aplicar. Estaba desmotivada y quizás esa decisión nació precisamente de ese momento de enojo. Pero, días después, recibí un correo que cambió completamente el rumbo de mi vida: había sido aceptada para realizar mis estudios de grado fuera del país.
+
+Y si algo quiero transmitir con mi historia es que, aunque muchas veces no lo parezca y aunque en determinados momentos nos sintamos desmotivados, el esfuerzo siempre vale la pena. A veces atravesamos situaciones que vemos de manera negativa, sin imaginar que pueden estar abriendo la puerta a oportunidades mucho mejores.
+
+Aquella experiencia que en su momento me hizo sentir que mi esfuerzo no había sido reconocido terminó llevándome a obtener una beca completa, estudiar Medicina en francés, vivir una experiencia internacional y, sobre todo, conocerme mucho más a mí misma.
+
+Hoy entiendo que algunas dificultades no llegan para detenernos, sino para mostrarnos de qué somos capaces. Por eso, uno de los mayores aprendizajes que me llevo es confiar siempre en mi potencial y no rendirme, incluso cuando las circunstancias parezcan decirme lo contrario.</historia>
+        <foto_url>images/MAE.png</foto_url>
+    </estudiante>
 </estudiantes>

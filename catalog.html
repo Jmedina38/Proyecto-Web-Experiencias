@@ -73,6 +73,30 @@
                 container.innerHTML = '';
                 container.appendChild(resultDocument);
 
+                document.querySelectorAll('.toggle-story').forEach((button) => {
+                    const story = button.closest('.story-wrapper')?.querySelector('.student-story');
+                    if (!story) return;
+
+                    const updateToggle = () => {
+                        const hasOverflow = story.scrollHeight > story.clientHeight + 1;
+                        button.style.display = hasOverflow ? 'inline-flex' : 'none';
+                        if (!hasOverflow) {
+                            story.classList.remove('expanded');
+                            button.setAttribute('aria-expanded', 'false');
+                            button.textContent = 'Ver más';
+                        }
+                    };
+
+                    updateToggle();
+                    button.addEventListener('click', () => {
+                        const isExpanded = story.classList.toggle('expanded');
+                        button.textContent = isExpanded ? 'Ver menos' : 'Ver más';
+                        button.setAttribute('aria-expanded', String(isExpanded));
+                    });
+
+                    window.addEventListener('resize', updateToggle);
+                });
+
             } catch (error) {
                 console.error('Error al cargar XML/XSLT:', error);
                 document.getElementById('catalogo-container').innerHTML = 

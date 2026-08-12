@@ -21,7 +21,10 @@
                     <div class="card-content">
                         <h3 class="student-name"><xsl:value-of select="nombre"/></h3>
                         <p class="student-career"><xsl:value-of select="carrera"/></p>
-                        <p class="student-story"><xsl:value-of select="historia"/></p>
+                        <div class="story-wrapper">
+                            <p class="student-story"><xsl:value-of select="historia"/></p>
+                            <button type="button" class="toggle-story" aria-expanded="false">Ver más</button>
+                        </div>
                     </div>
                 </div>
             </xsl:for-each>
